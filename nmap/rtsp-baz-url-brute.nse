@@ -147,12 +147,12 @@ action = function(host, port)
 
   -- Try to see what a nonexistent URL looks like
   local status, response = fetch_url(
-    host, port, ("rtsp://%s/%s"):format(
-      stdnse.get_hostname(host), rand.random_alpha(14))
+    host, port, ("rtsp://%s:%s/%s"):format(
+      stdnse.get_hostname(host), tostring(port.number), rand.random_alpha(14))
     )
   local status_404 = 404
-  if status then
-    local status_404 = response.status
+  if status and response.status then
+    status_404 = response.status
   end
 
   local threads = {}
