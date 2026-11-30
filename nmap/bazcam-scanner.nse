@@ -4,7 +4,7 @@ Checks an IP to see if it's a cheapo generic IP cam that is hooked up via UPnP a
 
 ---
 -- @usage
--- nmap -p80,554,1935 -sV --script bazcam-scanner <target>
+-- nmap -p80,554 -sV --script bazcam-scanner <target>
 --
 -- @output
 -- PORT   STATE SERVICE REASON
@@ -33,7 +33,6 @@ Checks an IP to see if it's a cheapo generic IP cam that is hooked up via UPnP a
 -- 81/tcp   filtered hosts2-ns
 -- 554/tcp  open     rtsp
 -- |_bazcam-scanner-new: Hipcam RealServer/V1.0
--- 1935/tcp open     rtmp
 ---
 
 author = "mcbazza <twitter.com/mcbazza>"
@@ -71,8 +70,7 @@ portrule = function(host, port)
             and ( (port.number == 80) 
               or (port.number == 81) 
               or (port.number == 8080) 
-              or (port.number == 554) 
-              or (port.number == 1935))
+              or (port.number == 554))
             and port.state == "open"
 end
 
@@ -99,8 +97,11 @@ action = function(host, port)
     helper:close()
     if ( status ) then
       local opts = response.headers['Server']
-      return stringaux.strsplit(",%s*", opts), opts
+      if ( opts ) then
+        return stringaux.strsplit(",%s*", opts), opts
+      end
     end
+    return
   end
 
   if ((port.number == 80) or (port.number == 81) or (port.number == 8080)) then
@@ -118,20 +119,20 @@ action = function(host, port)
     end
 
     if not (result and result.status) then
-      return fail("Header request failed")
+      return stdnse.format_output(false, "Header request failed")
     end
 
     for i, uri in ipairs(FILE_URIS) do
 
-      local uri = "" .. uri
+      local uri_response
       local response = http.get(host, port, uri)
+      local body = response.body or ""
       if ( response.status == 200 ) then
 
         if uri == "/log/config_backup.bin" then
           uri_response = "Found!"
         else
-          uri_response = response.body
-          uri_response = string.gsub(uri_response, "[\n\r]", "") 
+          uri_response = string.gsub(body, "[\n\r]", "")
         end
 
       elseif ( response.status == 404 ) then
@@ -142,11 +143,12 @@ action = function(host, port)
 
       table.insert(result.rawheader, string.format("%-25s : %s", uri, string.sub(uri_response,1,100)) )
 
-      if uri == "/log/syslog.txt" then      
-        syslog_user = string.match(response.body, ".*user(.*) login.*")
-        syslog_user = string.gsub(syslog_user, "[()]", "") 
-
-        table.insert(result.rawheader, string.format("%-25s : %s", "    username", string.sub(syslog_user,1,100)) )
+      if uri == "/log/syslog.txt" and response.status == 200 then
+        local syslog_user = string.match(body, ".*user(.*) login.*")
+        if syslog_user then
+          syslog_user = string.gsub(syslog_user, "[()]", "")
+          table.insert(result.rawheader, string.format("%-25s : %s", "    username", string.sub(syslog_user,1,100)) )
+        end
       end
 
     end
