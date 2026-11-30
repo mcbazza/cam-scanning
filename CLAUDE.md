@@ -15,7 +15,7 @@ The branches carry different scripts:
 Run scripts from the repo by path; they don't need installing into Nmap's scripts directory:
 
 ```
-nmap -p80,554,1935 -sV --script ./nmap/bazcam-scanner.nse <target>
+nmap -p80,554 -sV --script ./nmap/bazcam-scanner.nse <target>
 nmap -p554,8554,10554 --script ./nmap/rtsp-baz-url-brute.nse <target>          # main
 nmap -Pn -p554 --script ./nmap/bazcam-scanner-capture.nse \
   --script-args 'scriptdir=/abs/path/to/helper,images=/abs/path/to/images/' <target>  # capture-images

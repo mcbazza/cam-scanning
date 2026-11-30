@@ -4,7 +4,7 @@ Checks an IP to see if it's a cheapo generic IP cam that is hooked up via UPnP a
 
 ---
 -- @usage
--- nmap -p80,554,1935 -sV --script bazcam-scanner <target>
+-- nmap -p80,554 -sV --script bazcam-scanner <target>
 --
 -- @output
 -- PORT   STATE SERVICE REASON
@@ -33,7 +33,6 @@ Checks an IP to see if it's a cheapo generic IP cam that is hooked up via UPnP a
 -- 81/tcp   filtered hosts2-ns
 -- 554/tcp  open     rtsp
 -- |_bazcam-scanner-new: Hipcam RealServer/V1.0
--- 1935/tcp open     rtmp
 ---
 
 author = "mcbazza <twitter.com/mcbazza>"
