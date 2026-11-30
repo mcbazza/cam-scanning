@@ -25,12 +25,12 @@ Each can also be given with the script-name prefix, e.g. `bazcam-scanner-capture
 
 ## Setting up Environment for script to capture images
 
-Please note that the following is based upon setting the environment up in a fresh Ubuntu 22.04 LTS VM. \
+Please note that the following was originally written for a fresh Ubuntu 22.04 LTS VM, and has also been tested on Kali (Python 3.14). \
 A virtual Python environment is utilised to ensure that we can install the required modules, and so that any exernal updates will then not interfere with them.
 
 ### Installing the required Linux packages
 ```
-sudo apt install nmap python3-pip python3.10-venv -y
+sudo apt install nmap python3-pip python3-venv -y
 ```
 ### Create the environment
 Copy the scripts and `requirements.txt` from this repo's `nmap/` folder into a working folder, and create the virtualenv there. It **must** be called `env` and sit in the same folder as `bazcam-scanner-capture.py`, because the Nmap script runs `<scriptdir>/env/bin/python3` directly.
