@@ -7,7 +7,8 @@ Contact: twitter.com/mcbazza
 Credits: My fellow PwnDefend Discordians
 
 This Python script is intended to be used in association with the `bazcam-scanner-capture.nse` Nmap script.
-If the Nmap script detects an open Hipcam camera on 554/tcp, it executes this python script.
+If the Nmap script detects an open Hipcam camera on 554/tcp and can't get a still image
+from the cam's HTTP snapshot endpoint, it falls back to running this python script.
 It passes in two variables:
   ip = the IP of the camera
   dir = the directory where any captured image should be saved

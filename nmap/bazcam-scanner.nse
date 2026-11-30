@@ -9,7 +9,7 @@ Checks an IP to see if it's a cheapo generic IP cam that is hooked up via UPnP a
 -- @output
 -- PORT   STATE SERVICE REASON
 -- 80/tcp   open     http
--- | bazcam-scanner-new: 
+-- | bazcam-scanner: 
 -- |   Date: Thu, 27 Jul 2023 22:08:43 GMT
 -- |   Last-Modified: Thu, 27 Jul 2023 22:08:43 GMT
 -- |   Connection: close
@@ -32,7 +32,7 @@ Checks an IP to see if it's a cheapo generic IP cam that is hooked up via UPnP a
 -- |_  /log/config_backup.bin    : 
 -- 81/tcp   filtered hosts2-ns
 -- 554/tcp  open     rtsp
--- |_bazcam-scanner-new: Hipcam RealServer/V1.0
+-- |_bazcam-scanner: Hipcam RealServer/V1.0
 ---
 
 author = "mcbazza <twitter.com/mcbazza>"
